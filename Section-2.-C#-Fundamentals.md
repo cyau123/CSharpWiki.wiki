@@ -29,3 +29,25 @@ List<int> GetOnlyPositive(
 }
 ```
 
+# 56. TryParse Method
+int.TryPase(aString, out int result) will return a boolean whether the Parse succeeds or not, and assigns the result to the second parameter
+
+```
+bool isParsed = int.TryParse(userInput, out int userInputParsedToInt);
+
+if (isParsed)
+{
+    Console.WriteLine(
+        "Parsed successfully, the result is: " + userInputParsedToInt);
+}
+else
+{
+    Console.WriteLine(
+        $"Could not parse '{userInput}' to int");
+}
+
+
+Console.WriteLine("Press any key to close");
+Console.ReadKey();
+```
+
