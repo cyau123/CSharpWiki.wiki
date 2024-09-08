@@ -60,6 +60,44 @@ methods can only be defined in abstract classes, do not have implementations, im
 * Can't have an implementation
 * Overriding it is obligatory
 
+# 119. Static classes are always sealed
+* We cannot derive from Static classes
+* Only contain static methods
+* Static methods cannot be overridden
 
+#120. Extension methods
 
+We can initiate multiline text:
+```
+var multilineText = @"aaa
+bbb
+ccc
+";
+```
 
+Extension methods allow us to seemingly add methods to an existing type without modifying this type's source code.
+
+Extension methods must be in a static class
+
+```
+public static class StringExtensions
+{
+    public static int CountLines(this string input) => input.Split(Environment.NewLine).Length;
+}
+```
+
+Another example:
+
+if Season is an Enum
+
+```
+public static class SeasonExtensions
+{
+    public static Season Next(this Season season)
+    {
+        int seasonAsInt = (int)season;
+        int nextSeason = (seasonAsInt +1) % 4;
+        return (Season)nextSeason;
+    }
+}
+```
