@@ -117,6 +117,8 @@ public static class SeasonExtensions
 * Verb
 * Example: ICollection has methods like Add, Contains
 
+* **A class can implement multiple interfaces**
+
 ## Abstract class
 * Blueprint for derived classes, representing a general category of things
 * May provide implementations in non-abstract methods. Can also have abstract methods
@@ -128,6 +130,8 @@ public static class SeasonExtensions
 * Example: bird, snake and dogs **are** animals
 * Sure what it is
 * Noun
+
+* **A class cannot inherit from multiple classes**
 
 ## Both
 * Cannot be instantiated
