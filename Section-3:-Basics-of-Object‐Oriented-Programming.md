@@ -26,3 +26,19 @@ We can use `nameOf(Width)` so that when we change the name of the field (Width),
     return length;
  }
 ```
+# 81. Properties
+## Fields
+* Variable-like
+* Single access modifier
+* No separate getter and setter
+* Cannot be overridden in derived classes
+* Should always be private
+
+## Properties
+* Method-like
+* Separate access modifiers for getter and setter
+* Getter or setter may be removed
+* Can be overridden in derived classes
+* Can safely be public
+
+
