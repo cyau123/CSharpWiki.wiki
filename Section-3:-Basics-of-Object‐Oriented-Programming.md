@@ -46,3 +46,20 @@ We can use `nameOf(Width)` so that when we change the name of the field (Width),
 public string Description => $"A rectangle with width {Width} " + $"and height {_height}";
 ```
 
+# 84. Static methods and classes
+
+Using static methods can save memory
+If a private method does not use instance data, make it static
+
+For example:
+```
+public string NotUsingAnyState() => "abc";
+```
+
+All const fields are implicity static
+```
+public const int NumberOfSides = 4;
+```
+
+Need to access using Rectangle.NumberOfSides
+
