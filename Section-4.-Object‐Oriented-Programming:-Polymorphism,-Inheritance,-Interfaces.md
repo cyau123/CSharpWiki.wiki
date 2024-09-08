@@ -12,7 +12,7 @@ Implicit conversion example (safe and lossless):
 ```
 int integer = 10;
 decimal b = integer;
-
+```
 #110. Explicit conversion
 ```
 decimal c = 10.01m;
