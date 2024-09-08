@@ -65,7 +65,7 @@ methods can only be defined in abstract classes, do not have implementations, im
 * Only contain static methods
 * Static methods cannot be overridden
 
-#120. Extension methods
+# 120. Extension methods
 
 We can initiate multiline text:
 ```
@@ -101,3 +101,33 @@ public static class SeasonExtensions
     }
 }
 ```
+
+# 123 Interface vs abstract classes
+
+## Interface
+* Defines the set of operations that the implementing type must provide
+* Does not provide any implementations on its own
+* Does not contain any data
+
+* Abstraction over behaviour
+* Defines what an object can do
+* Group of types share behaviour
+* Example: bird, kite and plane **fly**
+* Sure what it is able to do
+* Verb
+* Example: ICollection has methods like Add, Contains
+
+## Abstract class
+* Blueprint for derived classes, representing a general category of things
+* May provide implementations in non-abstract methods. Can also have abstract methods
+* Can contain data
+
+* Abstraction over alikeness
+* Defines what an object is
+* Group of types share general category of things
+* Example: bird, snake and dogs **are** animals
+* Sure what it is
+* Noun
+
+## Both
+* Cannot be instantiated
