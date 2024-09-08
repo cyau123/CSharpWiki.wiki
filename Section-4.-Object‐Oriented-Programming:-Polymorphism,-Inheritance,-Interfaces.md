@@ -27,9 +27,10 @@ i.e. Someone overloads the operator and does not check for null
 
 # 114. "as" operator
 
-The `as` operator will give `null` if cast fails. Hence it will only works if we cast to **nullable** types.
+The `as` operator will give `null` if cast fails. Hence it will only works if we cast to **nullable** types. (int , datetime, bool cannot be null)
 
 ```
 Cheddar cheddar = ingredient as Cheddar;
 ```
-Follow by this, we need to check if cheddar is null
+Follow by this, we need to check if cheddar is null.
+
