@@ -51,7 +51,9 @@ public class HappyCat : Cat
 {
     public override string Sound => "Purr";
 }
+```
 
+## Abstract methods (methods can only be defined in abstract classes, do not have implementations)
 ### abstract modifier
 * Can't have an implementation
 * Overriding it is obligatory
