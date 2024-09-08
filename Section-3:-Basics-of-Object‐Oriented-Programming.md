@@ -41,4 +41,8 @@ We can use `nameOf(Width)` so that when we change the name of the field (Width),
 * Can be overridden in derived classes
 * Can safely be public
 
+# 83. Computed properties
+```
+public string Description => $"A rectangle with width {Width} " + $"and height {_height}";
+```
 
