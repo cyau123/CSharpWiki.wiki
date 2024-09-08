@@ -24,3 +24,12 @@ But error must occur when the decimal is too big for an int e.g. 10.00000000001m
 # 113. Null
 `is not null` is more certain than `!= null` because operators can be overloaded
 i.e. Someone overloads the operator and does not check for null
+
+# 114. "as" operator
+
+The `as` operator will give `null` if cast fails. Hence it will only works if we cast to **nullable** types.
+
+```
+Cheddar cheddar = ingredient as Cheddar;
+```
+Follow by this, we need to check if cheddar is null
