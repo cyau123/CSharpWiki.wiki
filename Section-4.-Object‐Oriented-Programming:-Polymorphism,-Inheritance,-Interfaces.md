@@ -35,7 +35,8 @@ Cheddar cheddar = ingredient as Cheddar;
 Follow by this, we need to check if cheddar is null.
 
 # 116. Abstract methods
-## Virtual methods (methods that may be overridden in the derived classes)
+## Virtual methods 
+methods that may be overridden in the derived classes
 
 ### virtual modifier
 * Must have an implementation
@@ -53,7 +54,8 @@ public class HappyCat : Cat
 }
 ```
 
-## Abstract methods (methods can only be defined in abstract classes, do not have implementations)
+## Abstract methods
+methods can only be defined in abstract classes, do not have implementations, implicitly virtual
 ### abstract modifier
 * Can't have an implementation
 * Overriding it is obligatory
