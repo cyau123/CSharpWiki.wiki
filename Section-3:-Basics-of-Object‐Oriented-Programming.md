@@ -66,6 +66,8 @@ Need to access using Rectangle.NumberOfSides
 # 87. Single Responsibility Principle - Refactoring (part 1)
 
 ```private const string Separator = Environment.NewLine;```
+
 will throw an error because the Unix new line character is "\n" while Non Unix (Windows) new line character is "\r\n", it is not known at compile time, so can use
+
 ```private static readonly string Separator = Environment.NewLine;```
 
