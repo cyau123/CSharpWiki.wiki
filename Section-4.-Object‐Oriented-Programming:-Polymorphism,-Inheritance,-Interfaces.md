@@ -13,7 +13,7 @@ Implicit conversion example (safe and lossless):
 int integer = 10;
 decimal b = integer;
 ```
-#110. Explicit conversion
+# 110. Explicit conversion
 ```
 decimal c = 10.01m;
 int d = (int)c;
@@ -21,6 +21,6 @@ int d = (int)c;
 
 But error must occur when the decimal is too big for an int e.g. 10.00000000001m
 
-113. Null
+# 113. Null
 `is not null` is more certain than `!= null` because operators can be overloaded
 i.e. Someone overloads the operator and does not check for null
