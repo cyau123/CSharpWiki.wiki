@@ -1,16 +1,38 @@
 # 204. LINQ, IEnumerable<T> and method chaining
-Linq methods never modify the input collection
+Linq methods never modify the input collection. A new collection will be created instead
+
+Usually Input and Output is IEnumerable<T>
 
 # 205. Deferred execution
-ToList() Transforms the query into a list
+`ToList()` Transforms the query into a list. It materialised the query
 
-deferred execution improves performance
+**Deferred execution** improves performance
 
-.Take(100)
-
-the query is being executed at the same time as the foreach loop iterates
+The query is being executed at the same time as the foreach loop iterates
 When you write a LINQ query, you're defining the query, but it doesn't immediately execute. Instead, it executes only when you iterate over the query, such as when using a foreach loop, calling methods like ToList(), ToArray(), or Count()
 
+Example:
+
+```
+var animals = new List<string>() {"Duck", "Lion", "Dolphin", "Tiger"};
+
+var animalsWithD = animals.Where(animal => { Console.WriteLine("checking animal" + animal; return animal.StartsWith('D');});
+
+foreach(var animal in animalsWithD) 
+{
+   Console.WriteLine(animal);
+}
+```
+
+Results would be:
+Checking animal: Duck
+Duck
+Checking animal: Lion
+Checking animal: Dolphin
+Dolphin
+Checking animal: Tiger
+
+This is because under the hood, they use a for loop to evaluate the where clause
 
 # 208. Count
 LongCount(pet => pet.Name ="Bruce")
