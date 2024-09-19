@@ -9,7 +9,7 @@ Usually Input and Output is IEnumerable<T>
 **Deferred execution** improves performance
 
 The query is being executed at the same time as the foreach loop iterates
-When you write a LINQ query, you're defining the query, but it doesn't immediately execute. Instead, it executes only when you iterate over the query, such as when using a foreach loop, calling methods like ToList(), ToArray(), or Count()
+When you write a LINQ query, you're defining the query, but it doesn't immediately execute. Instead, it executes only when you iterate over the query, such as when using a **foreach loop**, calling methods like **ToList()**, **ToArray()**, or **Count()**
 
 Example:
 
