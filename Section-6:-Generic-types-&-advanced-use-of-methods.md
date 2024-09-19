@@ -51,7 +51,7 @@ IEnumerable<T> CreateCollectionOfRandomLength<T>(int maxLength) where T: new()
 }
 ```
 
-# 179 Improving the performance of the List. Measuring the time of the code execution
+# 179. Improving the performance of the List. Measuring the time of the code execution
 ```
 Stopwatch stopwatch = Stopwatch.StartNew();
 
@@ -64,3 +64,100 @@ Console.WriteLine($"Execution took {stopwatch.ElapsedMilliseconds} ms");
 ```
 
 If we start with declaring the capacity of the List right at the beginning, it will be faster because no resizing needed
+
+# 180. Type constraints - the constraint on the base type
+
+Base type constraint
+```
+IEnumerable<TPerson> GetOnlyValid<TPerson>(IEnumerable<TPerson> persons) where TPerson : Person
+```
+
+The method will now return a collection of TPersons, so It can be any type as long as the type is derived from a Person or Person itself.
+So we can use the type specific method without casting e.g. methods of Employee
+
+# 181. IComparable interface. Ordering objects
+Need to implement the IComparable<T> interface
+and implement the CompareTo method
+Someobject.CompareTo(otherObj) will return 1 or -1 (the value does not matter, only the sign)
+
+```
+public class Person: IComparable<Person>
+{
+   public string Name {get; init;}
+   public int YearOfBirth {get; init; }
+   
+   public int CompareTo(Person other)
+   {   
+       // if current Person is older, it will be placed after the younger 'other'
+       if ( YearOfBirth < other.YearOfBirth) {
+           return 1;
+       }
+       else if ( YearOfBirth > other.YearOfBirth) {
+           return -1;
+       }
+       return 0;
+   }
+}
+```
+
+# 183. Type constraints - numeric types. Generic math
+
+New feature (supported by .Net7 onwards)
+
+so the method can be used on all numeric types
+```
+public static T Square<T>(T input) where T: INumber<T>
+       => input * input;
+```
+
+# 184. Type constraints - summary. Multiple type constraints
+
+Multiple type constraints
+```
+void SomeMethod<TPet, TOwner>(TPet pet, TOwner owner)
+
+where TPet: Pet, IComparable<TPet>
+
+where TOwner: new()
+```
+
+# 186. Funcs and Actions
+Func<int, bool> predicate
+The last type parameter is always the return type, and everything preceding it are the types of parameters
+
+Action<string, string, bool> someAction
+this will represent any **void** function taking two strings and a bool
+
+```
+bool IsLargerThan10(int number)
+{
+   return number > 10;
+}
+
+bool IsEven(int number)
+{
+   return number % 2 == 0;
+}
+
+Func<int, bool> predicate1 = IsLargerThan10;
+Func<int, bool> predicate2 = IsEven;
+
+bool IsAny(IEnumerable<int> numbers, Func<int,bool> predicate) {
+
+   foreach (var number in numbers)
+   {
+      if predicate(number) {
+          return true;
+      }
+    }
+    return false;
+}
+```
+
+And the use the method, pass the predicate to the method
+```
+IsAny(numbers, predicate1);
+IsAny(numbers, predicate2);
+```
+
+ 
