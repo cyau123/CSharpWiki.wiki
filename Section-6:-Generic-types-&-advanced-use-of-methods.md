@@ -234,21 +234,23 @@ public List<int> FilterBy(string filteringType, List<int> numbers)
 The implementation of filtering should be independent
 
 ```
-
 public class FilteringStrategySelector
 {
-public Func<int, bool> Select(string filteringType)
-{
-   switch (filteringType)
+
+   private readonly Dictionary<string, Func<int, bool>> _filteringStrategies = 
+       new Dictionary<string, Func<int, bool>>
    {
-      case "Even":
-         return number => number % 2 == 0;
-      case "Odd":
-         return number => number % 2 == 1;
-      default:
-         throw new NotSupportedException($"{filteringType} is not a valid filter");
+       ["Even"] = number => number % 2 == 0,
+       ["Odd"] = number => number % 2 == 1,
    }
-}
+   public Func<int, bool> Select(string filteringType)
+   {
+      if (!_filteringStrategies.ContainsKey(filteringType))
+       {
+           throw new NotSupportedException($"{filteringType} is not a valid filter");
+       }
+      return _filteringStrategies[filteringType];
+   }
 }
 
 var filteringStrategy = new FilteringStrategySelector().Select(userInput);
