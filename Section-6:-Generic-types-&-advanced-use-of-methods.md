@@ -160,4 +160,113 @@ IsAny(numbers, predicate1);
 IsAny(numbers, predicate2);
 ```
 
- 
+# 188. Delegates
+A delegate is a type whose instances hold a reference to a method with a particular parameter list and return type
+
+```
+ProcessString processString1 = TrimTo5Letters;
+ProcessString processString2 = ToUpper;
+
+Console.WriteLine(processString2("hiii"));
+
+string TrimTo5Letters(string input);
+{
+   return input.SubString(0, 5);
+}
+
+string ToUpper(string input)
+{
+   return input.ToUpper();
+}
+delegate string ProcessString(string input);
+```
+
+Multicast delegate: hold references to more than one function
+
+`Print multicast = print1 + print2 + print3;`
+
+It will call all methods stored in the delegate (print1  ,print2 ,print3)
+
+`multicast("Crocodile")`
+
+# 189. Dictionary - introduction
+Two ways to initialize a dictionary
+
+1.
+```
+new Dictionary<string, string>
+{
+   ["USA"] = "USD",
+   ["India"] = "INR",
+};
+```
+
+2. 
+```
+new Dictionary<string, string>
+{
+   {"USA", "USD"},
+   {"India", "INR},
+}
+```
+Can check if the key exists in the dictionary
+`if (countryToCurrencyMapping.ContainsKey("Italy")`
+
+# 193. Open-Closed Principle. Strategy design pattern
+ In SOLID principles
+Open-Closed Principle: Modules, classes, and functions should be opened for extension but closed for modification.
+The behaviour can be changed by adding new code, not modifying the existing code
+
+```
+public List<int> FilterBy(string filteringType, List<int> numbers)
+{
+   switch (filteringType)
+   {
+      case "Even":
+         return Select(numbers, number => number % 2 == 0);
+      case "Odd":
+         return Select(numbers, number => number % 2 == 1);
+      default:
+         throw new NotSupportedException($"{filteringType} is not a valid filter");
+   }
+}
+```
+The implementation of filtering should be independent
+
+```
+
+public class FilteringStrategySelector
+{
+public Func<int, bool> Select(string filteringType)
+{
+   switch (filteringType)
+   {
+      case "Even":
+         return number => number % 2 == 0;
+      case "Odd":
+         return number => number % 2 == 1;
+      default:
+         throw new NotSupportedException($"{filteringType} is not a valid filter");
+   }
+}
+}
+
+var filteringStrategy = new FilteringStrategySelector().Select(userInput);
+List<int> result = new NumbersFilter().FilterBy(filteringStrategy, numbers);
+
+public class NumbersFilter 
+{
+   public List<int> FilterBy(Func<int, bool> predicate , List<int> numbers)
+   {
+      var result = new List<int>();
+      foreach (var num in numbers) {
+          if (predicate(number))
+          {
+             result.Add(number);
+          }
+      }
+       return result;
+   }
+}
+```
+
