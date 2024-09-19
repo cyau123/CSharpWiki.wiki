@@ -64,14 +64,30 @@ struct Person
 Using immutable types is one of the rules of functional programming
 
 # 231. "ref" keyword
-when we want to make change to the reference not the copy of the value,
-use ref keyword
+When we want to make change to the reference not the copy of the value,
+use **ref** keyword
+```
+int number = 5;
+AddOneToNumber(ref number);
+void AddOneToNumber(ref int number)
+{
+   ++number;
+}
+```
+If do not use ref, we are only make changes to the copy of the value (that is passed to the method)
+
+Note: The variable we pass as a ref parameter must be initialised earlier
 
 # 232. Using "ref" with reference types
-stores the address, the reference itself behaves like a value type
+Reference types store the address 
 
 # 234. Boxing and unboxing
-boxing -> when we assign a value type to a reference type
+Boxing is when we assign a value type to an instance of reference type
+
+`object boxedNumber = number;`
+Boxing can be done implicitly as it will always work
+
+Unboxing is converting the boxed value back to the value type
 
 # 235. Boxing and unboxing - performance cost
 ArrayList {1,2} will need to box everything because ArrayList is List of objects,
