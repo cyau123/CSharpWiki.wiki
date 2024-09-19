@@ -1,5 +1,18 @@
 # 225. Common Intermediate Language (CIL)
-just in time compilation
+Just in time compilation
+* Compiles CIL (Common Intermediate Language) into binary code at runtime
+* A piece of code is only compiled to the binary code right before it is used for the first time
+* Specific to the machine the program runs on
+* Does not necessarily compile all code
+
+#226. Common Language Runtime (CLR)
+
+The CLR stands between the Operating system and the Application. It is a runtime environment manages the execution of .NET applications
+* JIL
+* Memory management
+* Error handling
+* Thread management
+* many more
 
 # 227. Memory of a program. The stack and the heap
 stack and heap
