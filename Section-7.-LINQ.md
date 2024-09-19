@@ -35,19 +35,24 @@ Checking animal: Tiger
 This is because under the hood, they use a for loop to evaluate the where clause
 
 # 208. Count
+The `Count` method is like counting the number of objects return from the where clause
+Count(pet => pet.Name = "Bruce")
 LongCount(pet => pet.Name ="Bruce")
 
 # 210. OrderBy
-OrderBy
-OrderByDescending
+OrderBy(pet => pet.Name)
+OrderByDescending(pet -> pet.Name)
 
-return IOrderedEnumerable (ordered IENumerable
+return IOrderedEnumerable
 
-ThenBy
-can chain many ThenBy methods
+After calling OrderBy, we can chain it using
+`ThenBy` or `ThenByDescending`
+We can chain many ThenBy methods
 
 # 212. Where
-.Where((pet, index) => pet.Weight < 5 && indexesSelectedByUser.Contains(index))
+`var indexesSelectedByUser = new[] {1, 6, 7};`
+We can use a take pets which have the desired weight and within the selection of the User
+`.Where((pet, index) => pet.Weight < 5 && indexesSelectedByUser.Contains(index))`
 
 # 215. Average. Anonymous types
 Anonymous type objects
