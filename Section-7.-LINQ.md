@@ -57,23 +57,29 @@ We can use a take pets which have the desired weight and within the selection of
 # 215. Average. Anonymous types
 Anonymous type objects
 
-- created using object initialiser
+- Created using object initialiser, we can name the properties however we want
 
-listOfNumbers.Select(listOfNumbers => new {
-Count = listOfNumbers.Count(),
-Average = listOfNumbers.Average()
+Example: we want to order a list of lists by the average of a list
+```
+var result = listOfNumbers.Select(listOfNumbers => new {
+                     Count = listOfNumbers.Count(),
+                     Average = listOfNumbers.Average()
+                    })
+                    .OrderByDescending(countAndAverage => countAndAverage.Average)
+                    .Select(countAndAverage => $"Count is : {countAndAverage.Count} Average is {countAndAverage.Average}"
 
-})
+Console.WriteLine(string.Join(Environment.NewLine, result);
+```
 
-all anonymous type object are readonly, if settable, use named types
+- All anonymous type object are ****readonly****, if settable, use named types
 
 # 216. Assignment - Refactoring to LINQ - Description and requirements
-we can shorten the code
+We can shorten the code
 
-.Select(recipe => RecipeFromString(recipe)
+`.Select(recipe => RecipeFromString(recipe)`
 to
-.Select(RecipeFromString)
-when we pass the lambda parameter to a method and it's the only parameter of this method
+`.Select(RecipeFromString)`
+****when we pass the lambda parameter to a method and it's the only parameter of this method****
 
 # 219. Assignment - Refactoring to LINQ - Find and Replace window
-a temporary file is a miscellaneous file
+A temporary file is a miscellaneous file
