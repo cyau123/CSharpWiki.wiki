@@ -1,0 +1,52 @@
+# 204. LINQ, IEnumerable<T> and method chaining
+Linq methods never modify the input collection
+
+# 205. Deferred execution
+ToList() Transforms the query into a list
+
+deferred execution improves performance
+
+.Take(100)
+
+the query is being executed at the same time as the foreach loop iterates
+When you write a LINQ query, you're defining the query, but it doesn't immediately execute. Instead, it executes only when you iterate over the query, such as when using a foreach loop, calling methods like ToList(), ToArray(), or Count()
+
+
+# 208. Count
+LongCount(pet => pet.Name ="Bruce")
+
+# 210. OrderBy
+OrderBy
+OrderByDescending
+
+return IOrderedEnumerable (ordered IENumerable
+
+ThenBy
+can chain many ThenBy methods
+
+# 212. Where
+.Where((pet, index) => pet.Weight < 5 && indexesSelectedByUser.Contains(index))
+
+# 215. Average. Anonymous types
+Anonymous type objects
+
+- created using object initialiser
+
+listOfNumbers.Select(listOfNumbers => new {
+Count = listOfNumbers.Count(),
+Average = listOfNumbers.Average()
+
+})
+
+all anonymous type object are readonly, if settable, use named types
+
+# 216. Assignment - Refactoring to LINQ - Description and requirements
+we can shorten the code
+
+.Select(recipe => RecipeFromString(recipe)
+to
+.Select(RecipeFromString)
+when we pass the lambda parameter to a method and it's the only parameter of this method
+
+# 219. Assignment - Refactoring to LINQ - Find and Replace window
+a temporary file is a miscellaneous file
