@@ -5,7 +5,7 @@ Just in time compilation
 * Specific to the machine the program runs on
 * Does not necessarily compile all code
 
-#226. Common Language Runtime (CLR)
+# 226. Common Language Runtime (CLR)
 
 The CLR stands between the Operating system and the Application. It is a runtime environment manages the execution of .NET applications
 * JIL
@@ -15,15 +15,53 @@ The CLR stands between the Operating system and the Application. It is a runtime
 * many more
 
 # 227. Memory of a program. The stack and the heap
-stack and heap
+The memory is divided into Stack and Heap
+## Stack
+* One per thread
+* Small (1-4 MB)
+* No gaps between data
+* Automatic removal
+
+## Heap
+* One per app
+* Large
+* Can be fragmented
+* Cleaned up by the GC
+
+Stack has a better performance than the heap
 
 # 229. Value types vs reference types
-struct is value type
+## Value types 
+* Value semantics
+* Derived from System.ValueType
+* Simple build-in types (int, decimal, DateTime, bool)
+* All structs (decimal, DateTime)
+
+* int a = 5;
+* a stores the value
+
+* Data got stored in a **Stack**
+
+## Reference types
+* Reference semantics
+* Derived from System.Obect
+* Build-in classes (List<T>, object, array)
+* All classes
+
+* var listA = new List<int>();
+* listA stores the reference
+
+* Reference got stored in a **Stack** -> point to the Data stored in the **Heap**
 
 # 230. Value types vs reference types - practical tips
-change accessors to init to make it immutable
-
-a method returns add one
+Change accessors to **init** to make it immutable
+```
+struct Person
+{
+  public string Name {get; init;}
+}
+```
+Using immutable types is one of the rules of functional programming
 
 # 231. "ref" keyword
 when we want to make change to the reference not the copy of the value,
