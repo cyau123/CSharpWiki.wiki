@@ -1,3 +1,40 @@
+# 225. Common Intermediate Language (CIL)
+just in time compilation
+
+# 227. Memory of a program. The stack and the heap
+stack and heap
+
+# 229. Value types vs reference types
+struct is value type
+
+# 230. Value types vs reference types - practical tips
+change accessors to init to make it immutable
+
+a method returns add one
+
+# 231. "ref" keyword
+when we want to make change to the reference not the copy of the value,
+use ref keyword
+
+# 232. Using "ref" with reference types
+stores the address, the reference itself behaves like a value type
+
+# 234. Boxing and unboxing
+boxing -> when we assign a value type to a reference type
+
+# 235. Boxing and unboxing - performance cost
+ArrayList {1,2} will need to box everything because ArrayList is List of objects,
+so can use List<int>
+
+# 237. Garbage Collector - memory fragmentation and defragmentation
+defragmentation - moving objects inmemory to create bigger block of free memory
+
+# 239. Garbage Collector - generations of objects
+pin LOH - more heavy yo move large object
+
+# 240. Memory leaks
+memory leak caused by static field
+
 # 241. Finalizers
 we should never use destructors,
 we don't get a guarantee that a destructor will be executed
