@@ -113,14 +113,36 @@ Large Object Heap (LOH) will be pinned in the heap, because the more heavy it is
 * One of the most common sources of memory leaks in .NET is related to **events**
 * Memory leak can also be caused by **static field**
 
+Example:
+
+```
+if (someCondtion)
+{
+ var someClassInstance = new SomeClass();
+}
+
+public class SomeClass
+{
+   private static List<SomeClass> _allExistingInstances = new List<SomeClass>();
+   public static int CountOfInstance => _allExistingInstances .Count;
+   public SomeClass()
+   {
+      _allExistingInstances .Add(this);
+   }
+}
+```
+
+Even the if statement has finished, the instance will not be removed from memory as it is still referenced by the static list
 
 # 241. Finalizers
-we should never use destructors,
+We should never use destructors,
 we don't get a guarantee that a destructor will be executed
 
-a destructor will be translated to a method called Finalize
+A destructor will be translated to a method called Finalize (we cannot call the Finalize method, only the GC can call)
 
-destructor ~Person() {}
+`destructor ~Person() {}`
+
+But we cannot say when the GC will run, no guarantee GC.Collect() will happen immediately, or not all object will have the code inside the destructor ran
 
 # 242. Dispose method - introduction
 if we not close a file after open it, the next it s open will throw an error
