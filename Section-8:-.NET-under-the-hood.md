@@ -94,13 +94,25 @@ ArrayList {1,2} will need to box everything because ArrayList is List of objects
 so can use List<int>
 
 # 237. Garbage Collector - memory fragmentation and defragmentation
-defragmentation - moving objects inmemory to create bigger block of free memory
+Defragmentation - Moving objects in memory to create **bigger block of free memory**
+
+Triggers of Garbage Collector:
+
+* When the operating system informs the CLR that it has little free memory left
+* When the amount of memory occupied by objects on the heap surpasses a given threshold
+* When the GC.Collect method is called
 
 # 239. Garbage Collector - generations of objects
-pin LOH - more heavy yo move large object
+Object have 0,1,2 generations
+Object from generation 0 that survived the collection gets promoted to generation 1 
+LOH (larger than 85000 bytes) usually are not short-lived
+Large Object Heap (LOH) will be pinned in the heap, because the more heavy it is, the harder it is to find a large enough chunk of memory to fit in
 
 # 240. Memory leaks
-memory leak caused by static field
+* A memory leak is a situation when some piece of memory is not being **cleaned up, even when the object is no longer in use**
+* One of the most common sources of memory leaks in .NET is related to **events**
+* Memory leak can also be caused by **static field**
+
 
 # 241. Finalizers
 we should never use destructors,
